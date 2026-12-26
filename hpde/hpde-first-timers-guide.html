@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light">
+<title>HPDE First-timer’s Guide—BMW CCA Boston &amp; White Mountain Chapters</title>
+<style>
+/* Palette and page width: edit here only */
+:root{
+  --m-blue:#006FB9; --m-blue-lt:#3AA0DC; --m-purple:#414A9F; --m-red:#EF3B2A;
+  --ink:#333; --line:#d9dde6;
+  --page:760px;
+}
+*{box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;overflow-wrap:break-word}
+.wrap{max-width:var(--page);margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+img,svg{display:block;max-width:100%;height:auto}
+p,ul,ol{margin:0 0 12px}
+ul,ol{padding-left:24px} li{margin-bottom:4px}
+ul{list-style-type:square}
+a{color:var(--m-blue);text-decoration:none}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--m-blue-lt);outline-offset:2px}
+
+header{text-align:center;padding-top:20px}
+.logos{display:flex;justify-content:center;align-items:center;gap:32px;padding-bottom:16px;border-bottom:2px solid var(--m-purple)}
+.logos img{height:88px;width:auto}
+h1{margin:20px 0 8px;font-size:26px;line-height:1.25;color:var(--m-purple);text-wrap:balance}
+
+/* Section bar: sticks to the top, scrolls sideways on phones */
+.bar{position:sticky;top:0;z-index:5;background:var(--m-blue);margin-top:18px}
+.bar .in{max-width:var(--page);margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none}
+.bar .in::-webkit-scrollbar{display:none}
+.bar a{flex:1 0 auto;padding:12px 14px;min-height:44px;color:#fff;text-decoration:none;text-align:center;font-size:15px;font-weight:bold;white-space:nowrap}
+.bar a:focus-visible{outline-color:#fff;outline-offset:-4px}
+.stripe{height:6px;background:linear-gradient(90deg,var(--m-blue-lt) 0 33.33%,var(--m-purple) 0 66.66%,var(--m-red) 0)}
+
+.toc{margin:20px 0 0;border:1px solid var(--line);border-radius:6px}
+.toc summary{padding:12px 16px;font-weight:bold;color:var(--m-blue);cursor:pointer}
+.toc .cols{padding:0 16px 12px;columns:2;column-gap:28px}
+.toc .grp{margin:8px 0 2px;font-weight:bold;color:var(--m-purple);break-after:avoid}
+.toc a{display:block;padding:6px 0;font-size:15px;line-height:1.35;break-inside:avoid}
+
+section{padding-top:32px}
+h2{margin:0 0 16px;padding-bottom:8px;border-bottom:2px solid var(--m-purple);font-size:24px;line-height:1.25;color:var(--m-purple)}
+h3{margin:26px 0 6px;font-size:19px;line-height:1.3;color:var(--m-blue)}
+figure{margin:16px 0 20px}
+figure img{margin:0 auto}
+.photo{float:right;width:250px;margin:6px 0 12px 20px}
+.photo img{border-radius:6px}
+.turn{width:300px}
+.turn svg{display:block;width:100%;height:auto}
+section::after{content:"";display:table;clear:both}
+
+.flags{list-style:none;margin:16px 0 20px;padding:0;border-top:1px solid var(--line)}
+.flags li{display:flex;align-items:flex-start;gap:18px;margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.flags svg{flex:none;box-sizing:content-box;width:63px;height:42px;border:2px solid #8a8f99}
+.flags b{color:var(--m-purple)}
+.flags p{margin:0}
+.flags p+p{margin-top:6px}
+
+.stores{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.stores a{display:block}
+.stores img{height:44px;width:auto}
+.check{list-style-type:"☐  "}
+dt{color:var(--m-purple)} dd{margin:0 0 10px 24px}
+dl{margin:0}
+
+footer{margin-top:32px;background:var(--m-blue);color:#fff;text-align:center;font-size:14px}
+footer .wrap{padding-top:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+footer a{color:#fff;display:inline-block;padding:6px 0}
+
+@media (max-width:560px){
+  .logos{gap:20px}.logos img{height:76px}
+  h1{font-size:23px} h2{font-size:22px}
+  .toc .cols{columns:1}.toc a{padding:9px 0}
+  .photo{float:none;width:auto;margin:14px 0}
+  .photo img{width:100%}
+  .bar a{padding:13px 6px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.bar,.toc{display:none}h2,h3{break-after:avoid}figure,.flags li,dt,dd{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="wrap" id="top">
+  <div class="logos">
+    <img src="data:image/webp;base64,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" width="88" height="88" alt="BMW Car Club of America Boston Chapter">
+    <img src="data:image/webp;base64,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" width="88" height="88" alt="BMW Car Club of America White Mountain Chapter">
+  </div>
+  <h1>Boston &amp; White Mountain Chapter HPDE First-timer’s Guide</h1>
+</header>
+
+<nav class="bar" aria-label="Sections"><div class="in">
+  <a href="#requirements">Requirements</a><a href="#background">Background</a><a href="#logistics">Logistics</a><a href="#checklists">Checklists</a><a href="#study">Study</a><a href="#techniques">Techniques</a>
+</div><div class="stripe"></div></nav>
+
+<main class="wrap">
+<details class="toc"><summary>All topics</summary><div class="cols">
+<div class="grp">Requirements</div>
+<a href="#t-car">Car</a>
+<a href="#t-helmet">Helmet</a>
+<a href="#t-insurance">Insurance</a>
+<a href="#t-event-marshal-app">Event Marshal App</a>
+<a href="#background"><b>Background</b></a>
+<div class="grp">Logistics</div>
+<a href="#t-signing-up">Signing up</a>
+<a href="#t-preparing-your-car">Preparing your car</a>
+<a href="#t-helmets-and-special-apparel">Helmets and special apparel</a>
+<a href="#t-preparing-you">Preparing you</a>
+<a href="#t-your-mentor">Your mentor</a>
+<a href="#t-your-instructor">Your instructor</a>
+<a href="#t-family-friends-pets-and-minors">Family, friends, pets, and minors</a>
+<a href="#t-the-day-evening-before">The day/evening before</a>
+<a href="#t-the-morning-getting-to-the-track">The morning: getting to the track</a>
+<a href="#t-the-morning-at-the-track">The morning at the track</a>
+<a href="#t-your-first-session">Your first session</a>
+<a href="#t-throughout-the-track-day">Throughout the track day</a>
+<a href="#t-end-of-day-at-the-track">End of day at the track</a>
+<div class="grp">Checklists</div>
+<a href="#t-as-soon-as-youre-accepted-into-the-event">As soon as you’re accepted into the event</a>
+<a href="#t-3-4-weeks-before-the-event">3–4 weeks before the event</a>
+<a href="#t-to-bring-list-for-you">To-Bring List for you</a>
+<a href="#t-to-bring-for-your-car">To bring for your car</a>
+<a href="#t-to-leave-at-home">To leave at home</a>
+<div class="grp">Study</div>
+<a href="#t-flags">Flags</a>
+<a href="#t-how-to-enter-the-track">How to enter the track (Pit-Out procedure)</a>
+<a href="#t-how-to-leave-the-track">How to leave the track (Pit-In procedure)</a>
+<a href="#t-how-to-pass-and-be-passed">How to pass and be passed</a>
+<a href="#t-the-track-map-and-video">The track map and video</a>
+<a href="#t-waivers">Waivers</a>
+<a href="#t-advice">Advice</a>
+<a href="#t-glossary-of-driving-terms-and-jargon">Glossary of Driving Terms and Jargon</a>
+<div class="grp">Techniques</div>
+<a href="#t-driving-position">Driving Position</a>
+<a href="#t-brake-or-turn-pick-one">Brake, turn, or a little of both</a>
+<a href="#t-going-through-a-turn">Going through a turn</a>
+<a href="#t-looking-ahead">Looking ahead</a>
+<a href="#t-if-things-dont-go-as-planned">If things don’t go as planned</a></div></details>
+
+<section id="welcome">
+<p>New to the track? Welcome! We wrote this guide just for you.</p>
+<p>At your first High Performance Driver’s Education event, you’ll have fun and learn skills that you can use in your everyday driving. You’re probably excited and somewhat anxious. As you study this guide, remember that everyone at the track was new once and probably felt just as you do now. <em>This is not a racing school</em>. Your instructor will help you learn at a comfortable and enjoyable pace.</p>
+<p>While the <a href="https://www.boston-bmwcca.org/">Boston</a> and <a href="https://www.wmc-bmwcca.org/">White Mountain</a> Chapters take these driving events very seriously, particularly with regard to safety and education, we are also a friendly, outgoing bunch of folks who genuinely want you to have a fantastic time.</p>
+<figure class="photo"><img src="data:image/webp;base64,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" width="250" height="188" alt="Cars driving through a corner at a driving school."></figure>
+<p>It’s completely natural to have a number of concerns. Our events have a reputation for safety and professionalism. Your first track experience will likely be relatively easy on your car. Your everyday car probably will suffer only a bit of brake pad and tire wear, plus a few rubber marks, which may later be removed. If the addiction takes hold, you may eventually purchase a car with track driving in mind.</p>
+<p>Worried about embarrassing yourself? Don’t be. This is a learning experience, not a competition. Most of us look back fondly at our first day. There will be other new drivers at the track, too. This guide and your personal mentor will make your inaugural day easy and unintimidating.</p>
+<p>You’ll be driving quickly, but few drivers find the speeds on the straights too intimidating. The track is simply not long enough to test your car’s top speed. You’ll find the challenge—and fun—lies in the turns.</p>
+<p>Confident in your driving? Even experts consider themselves merely good, because they know how much there is to learn. A good car doesn’t make a good driver. Leave the bravado at home.</p>
+<p>You do have some preparation for your big day. Your car will need some attention and care. You’ll need to buy or borrow some things. And if you study up ahead of time, you’ll get the most out of the event. Let’s go!</p>
+</section>
+
+<section id="requirements">
+<h2>Requirements—What You’ll Need</h2>
+<p>The <a href="hpde-procedures-and-rules.html">Procedures and Rules</a> document covers a lot. You may also receive logistics and event-day information in the Event Supplement, which will be emailed to you just before the event and is also in <a href="#t-event-marshal-app">Event Marshal</a>. This section focuses on requirements that are common to all driving schools—things that a first-timer wouldn’t otherwise know.</p>
+
+<h3 id="t-car">Car</h3>
+<p>You need a car in solid working condition, maintained and inspected by a competent mechanic. Several <a href="hpde-tech-inspection-form.html#centers">area shops</a> offer free pre-event inspections; any repairs are extra. Your car need not be a BMW—about half the cars will be other marques. Most any modern hardtop car will do, from a Honda Accord to an M5. High center-of-gravity vehicles are excluded, such as trucks, pickups, vans, minivans, and most SUVs. Performance-oriented SUVs, such as the BMW X series and similar vehicles, are permitted; contact the registrar for approval before registering. Hold off on any performance modifications (suspension upgrades, stickier tires, more horsepower, etc.) until you have more track experience.</p>
+<p>If your car has automatic braking or lane drift correction, these systems must be fully turned off before driving on track. Learn how to do that in your car before the event.</p>
+<p>You can share one car with another driver. Ideally, the other driver will have some experience, as logistically only one person can be placed in the novice run group. Designate your co-driver when you register online so that the registrar can make appropriate assignments.</p>
+<p>Convertibles, removable roof panel vehicles, and cars with aftermarket seats and/or racing harnesses are subject to special rules and restrictions. Read the <a href="hpde-tech-inspection-form.html">Pre-Event Tech Inspection Form</a> carefully.</p>
+
+<h3 id="t-helmet">Helmet</h3>
+<p>You must reserve, borrow, or buy an approved helmet. See <a href="#t-helmets-and-special-apparel">Helmets and special apparel</a>.</p>
+
+<h3 id="t-insurance">Insurance</h3>
+<p>Your automobile policy may not cover you on the track. See the <a href="hpde-procedures-and-rules.html">Procedures and Rules</a> document.</p>
+
+<h3 id="t-event-marshal-app">Event Marshal App</h3>
+<p><strong>Install the <a href="https://eventmarshal.org/">Event Marshal</a> app on your phone</strong>. It will have your schedule, run group, instructor assignment, and at-track check-in info, and is your source for messages and notifications during the day. It’s also where you will upload your completed tech form (the <a href="hpde-tech-inspection-form.html">Pre-Event Tech Inspection Form</a>). More on that below.</p>
+<p class="stores"><a href="https://apps.apple.com/us/app/event-marshal/id6804341380"><img src="https://eventmarshal.org/assets/app-store-badge.svg" width="132" height="44" alt="Download Event Marshal for iOS on the App Store"></a><a href="https://play.google.com/store/apps/details?id=org.eventmarshal.app"><img src="https://eventmarshal.org/assets/google-play-badge.svg" width="149" height="44" alt="Get Event Marshal for Android on Google Play"></a></p>
+</section>
+
+<section id="background">
+<h2>Background—What It’s All About</h2>
+<p>You’ll be driving your car at speed on a race track, learning to better control your car and understand how it reacts to your hands and feet. This will help prepare you for emergencies, both on the track and on the street. While you will explore both your and your car’s capabilities, you won’t be pushed or encouraged to go any faster than is comfortable for you.</p>
+<p>You aren’t attending a <em>racing</em> school and racing is not allowed. This is not practice for any racing or speed contest. Passing is by mutual agreement between the passing car and the car being passed. Until you have more experience, you will have a trained instructor with you in your car whenever you are on the track.</p>
+<p>Briefly, you will:</p>
+<ol>
+  <li>Read over this document. Get incredibly excited.</li>
+  <li>Pick your first <a href="https://www.motorsportreg.com/orgs/bmwcca/boston">Boston Chapter</a> or <a href="https://www.motorsportreg.com/orgs/bmwcca/white-mountain">White Mountain Chapter</a> event on MotorsportReg.com and register for it.</li>
+  <li>Prepare your car by having it inspected and maintained by a competent mechanic.</li>
+  <li>Arrive at the track on time, register, have your car spot-checked by our tech inspection team, and prepare yourself and your car for the day.</li>
+  <li>Meet your instructor, chat, and discuss letting them drive your car to show you the track. Then you’ll take the wheel and, with your instructor’s help, drive your car at speed.</li>
+  <li>Complete your evaluation of your instructor using <a href="https://drivingevals.com">Driving Evals</a> and receive a detailed evaluation by your instructor to help you set goals and reach the next level.</li>
+</ol>
+</section>
+
+<section id="logistics">
+<h2>Logistics—What to Do and Where to Go</h2>
+
+<h3 id="t-signing-up">Signing up</h3>
+<p>Complete the online registration entry form at <a href="https://www.motorsportreg.com/orgs/bmwcca/boston">Boston Chapter</a> or <a href="https://www.motorsportreg.com/orgs/bmwcca/white-mountain">White Mountain Chapter</a> in MotorsportReg. Event sign-up is handled on a first-come basis; avoid disappointment and sign up when registration opens. Some events sell out or offer early-bird discounts.</p>
+<p>Next, read:</p>
+<ul>
+  <li>This guide, which contains information for those new to the track.</li>
+  <li>The <a href="hpde-procedures-and-rules.html">Procedures and Rules</a> document, which contains details of how we run our events.</li>
+  <li>The <a href="hpde-tech-inspection-form.html">Pre-Event Tech Inspection Form</a>, which contains a checklist and detailed instructions for your mechanic. Partially fill it out, then print it.</li>
+  <li>A guide to the track you are attending from <a href="track-information.html">Track Information</a>.</li>
+</ul>
+
+<h3 id="t-preparing-your-car">Preparing your car</h3>
+<p>About 3–4 weeks before the event, bring the <a href="hpde-tech-inspection-form.html">Pre-Event Tech Inspection Form</a> and your car to a competent mechanic who is familiar with your make and model of car. This lead time will give your mechanic time to address any problems.</p>
+<p>Have the mechanic attend to all the maintenance and repair items on the <a href="hpde-tech-inspection-form.html">form’s checklist</a>. As a first-timer, you may not inspect your own car; only instructors, advanced drivers, and intermediate solo drivers may do so, if they feel qualified. Remember that your safety, and the safety of others, depends upon the mechanical soundness of your car.</p>
+<p><strong>Upload your completed and signed <a href="hpde-tech-inspection-form.html">tech form</a> to <a href="#t-event-marshal-app">Event Marshal</a> before the event.</strong> It will be checked at registration. If you arrive without one, you will lose track time and everyone will be sad. Blank forms may not be available at the event.</p>
+<p>There are some areas that deserve extra mention:</p>
+<ul>
+  <li>Completely flush (not just bleed) your brake system if this hasn’t been done within the past 6 months. Brake fluid absorbs moisture from the air and loses its ability to withstand the high temperatures of braking. Take this <em>seriously</em>. Your brake fluid may be chemically tested at the track for compliance; failed cars will need their fluid flushed at the track, which will be at best a hassle.</li>
+  <li>In most cars, stock brake pads will be sufficient for your first track day; ensure they have plenty of wear material left.</li>
+  <li>Be sure your tires have adequate tread for wet-weather driving. Check the sidewalls for bulges. All tires must be DOT-approved (no slicks), and R-Compound track tires are <em>strongly discouraged</em> for novice drivers.</li>
+  <li>Track driving is tough on motor oil. Change your oil if it is getting toward the end of its service life. Use summer-weight oil.</li>
+  <li>Batteries must be secured so that they can’t move or short in an accident. Most cars will have a satisfactory factory clamp unless a replacement battery has been installed. No bungee cords, zip ties, or shoelaces.</li>
+  <li>While your mechanic will check the tightness of your wheel lug bolts (or nuts) and the inflation of your tires, you <em>must</em> recheck these at the track the morning of the event. Your friendly paddock neighbors will be happy to loan you tools and show you how to use them.</li>
+  <li>If you have aftermarket safety harnesses (seat belts), carefully read the requirements and detailed installation instructions in the <a href="hpde-tech-inspection-form.html#harnesses">Pre-Event Tech Inspection Form</a> and in the manufacturer’s packaging. Improper harness installation is shockingly common, and potentially very serious.</li>
+</ul>
+<p>If you have concerns about the eligibility of your vehicle, contact the registrar or event chair well before the event. We don’t want to send you home from the event because your car isn’t safe or approved. It is unlikely that there will be time at the event to perform any significant corrections or repairs, at least not without you losing out on some of the fun. There are no refunds for failure to perform a proper Pre-Event Safety Inspection or for mechanical failure at the track.</p>
+<p>If you have an aftermarket exhaust or a loud car, ensure that your car’s sound, at full throttle and maximum RPM, is under the track’s maximum Sound Pressure Level (SPL) as measured in decibels (dB), usually measured about 50 feet from the car. There are no refunds for exceeding the track’s loudness regulations. Almost all cars with unmodified exhausts will be fine.</p>
+<p>Beyond the inspection, you should also clean out your car, removing anything that isn’t either needed at the track or bolted down.</p>
+
+<h3 id="t-helmets-and-special-apparel">Helmets and special apparel</h3>
+<p>Your helmet must be Snell SA2020 or newer, or have a current FIA 8859 or 8860 certification. It may be open face or full face. Motorcycle (M-rated) helmets are not accepted, and DOT approval is insufficient. See the <a href="hpde-procedures-and-rules.html">Procedures and Rules</a> document. Since this is your first event, consider borrowing an approved helmet from a friend, so long as it fits you well. The chapters usually have a few loaner helmets; inquire with the registrar.</p>
+<p>If you expect to keep driving at the track, buy a helmet. Fit is very important, so try on several at a motorsports store rather than ordering by mail. Check the sponsors in the <a href="hpde-tech-inspection-form.html#sponsors">Pre-Event Tech Inspection Form</a>; several sell helmets. <a href="https://www.hmsmotorsport.com">HMS Motorsport</a> is in the Boston area, for example.</p>
+<p>Generally, lighter helmets are a bit safer (because there is less mass attached to your head), but are more expensive. Most drivers prefer a full-face helmet. A balaclava (head sock) will make putting the helmet on easier and keep the sweat out of it.</p>
+<p>If your car has an airbag:</p>
+<ul>
+  <li>remove any sun visor over the helmet eyeport, and</li>
+  <li>if the clear face shield fogs up, remove it completely, rather than wear it raised partially.</li>
+</ul>
+<p>If you wear glasses, consider a helmet with a larger eyeport for comfort.</p>
+<p>Skip driving shoes, gloves, and fire suits for now. Most new drivers wait until they know what they want.</p>
+
+<h3 id="t-preparing-you">Preparing you</h3>
+<p>Try to attend the annual HPDE preparatory classroom Ground School held in the spring. You’ll meet event organizers and other new track drivers. You’ll learn what to expect, as well as some driving techniques. Some Ground Schools are held at a nearby race track (Palmer Motorsports Park), and there may be an opportunity to tour the track at modest speed.</p>
+<p>Attend an Advanced Driving Skills School. A day of low-speed exercises in a parking lot will build your confidence. It’s inexpensive and great fun for spouses and friends too. The Boston and White Mountain Chapters run a special version for new teen drivers called Street Survival. See <a href="https://boston-bmwcca.org/">boston-bmwcca.org</a>, <a href="https://wmc-bmwcca.org/driving-clinics">wmc-bmwcca.org</a>, and <a href="https://streetsurvival.org/">streetsurvival.org</a>.</p>
+<p>Study the documents. While you don’t have to memorize everything, it’s helpful to know what a waving yellow flag means and which way the track goes over the top of the next hill. But don’t worry; your instructor will help watch the flags with you and guide you around the track.</p>
+<p>Last, watch track videos on YouTube and elsewhere to get a feel for what it looks like from behind the windshield.</p>
+
+<h3 id="t-your-mentor">Your mentor</h3>
+<p>You will usually be paired with an experienced driver to help you before and at the event. You and your mentor will receive an email introducing you to each other. You’ll chat a bit, get some advice, and have a chance to ask questions and express concerns. You’ll meet up with your mentor at the track, so be sure to exchange descriptions and perhaps cell phone numbers. Agree on where to meet, usually in the paddock. Your mentor will be a friendly face to help show you important things (like where the bathroom is, which you’ll need if you’ve awakened early, sipped a cup of coffee, and driven for an hour or two). If schedules permit, you might enjoy lunch together. If this is a multi-day event, your mentor can hook you up with other folks for dinner. With a bit of self-reliance and help from your mentor, your first track day will go smoothly and enjoyably.</p>
+
+<h3 id="t-your-instructor">Your instructor</h3>
+<p>While your mentor has track experience, his or her responsibility is largely social and logistical. You will also have an instructor who will ride in the car with you. Your instructor will have considerable track driving experience and will have received special training to help you learn comfortably and quickly.</p>
+<p>You should obviously follow instructions from your instructor. Don’t feel internal pressure to drive faster than you are comfortable. Once you’ve familiarized yourself with the study materials, you will both speak the same jargon, so that if you’re told “breathe off the throttle,” you’ll know that you should slightly relax the pressure on the gas pedal, not suck air from the engine. Don’t try to impress your instructor; you can’t. Don’t try to scare him; he already is. Or her, as some of our best instructors are women.</p>
+<p>It’s important that you and your instructor can understand each other clearly, even in a clutch situation. Pun slightly intended. It’s also important that you “click” enough for you to feel comfortable and learn easily. If you have a language, communication, or “chemistry” incompatibility, let the Chief Instructor know right away, so that a different instructor can be assigned to you.</p>
+
+<h3 id="t-family-friends-pets-and-minors">Family, friends, pets, and minors</h3>
+<p>Spectators are welcome, provided they are self-reliant. Some tracks, such as Watkins Glen, require visitors to be included on an approved visitor list, so give these names to the registrar in the morning. This is not a good time to be tending to children or worrying about a pet, so leave them at home unless someone else can tend to them. You will be busy and want to focus on learning without any distractions. Guests must sign all waivers to be admitted to the paddock, and minors must have a Minor Waiver signed by both parents or guardians. See <a href="hpde-procedures-and-rules.html#t-minors">Procedures and Rules</a>.</p>
+<p>Other than your instructor, you <strong>may not</strong> take passengers (<i>i.e.</i>, friends, family, and other students) on the track. If they would like a ride, ask any instructor and we can usually arrange to borrow a helmet and get them on track at speed.</p>
+
+<h3 id="t-the-day-evening-before">The day/evening before</h3>
+<p>If you are planning on driving to the track in the morning, allow enough time to arrive promptly when registration opens. This may mean an early departure, and if it needs to be much before about 5 a.m., consider staying the night before in a nearby motel. You may be excited, but try to get a good night’s rest. Abstain from alcohol and anything else that might affect your performance or sleep. Drink enough water so that you start the day properly hydrated.</p>
+<p>Check the weather forecast and adjust your clothing as appropriate. This event runs regardless of the weather, even in pouring rain, freezing cold, or broiling heat.</p>
+<p>Pack the car the night before, using the <a href="#checklists">checklists</a> below. You’ll sleep better.</p>
+
+<h3 id="t-the-morning-getting-to-the-track">The morning: getting to the track</h3>
+<p>Get up and going at your planned time. If it is chilly or cold, dress in layers so that you can shed later as the day warms. Remember that long pants and a short- or long-sleeved shirt are required (avoid synthetic materials). You may want to enjoy a hot cup of coffee in the car, but allow time for fuel and bathroom breaks. You’ll probably be excited, but drive safely. Police may be patrolling the area around the track, and aggressive driving reflects poorly on our club.</p>
+<p>Plan to arrive at the track just as registration opens, or a tiny bit before. Top up your gas tank near the track so that you start with a full tank. At the gas station, check your tire pressures and add air if needed. You may well need additional gas during the day; many cars will have fuel starvation when the gas gauge indicates less than half a tank.</p>
+
+<h3 id="t-the-morning-at-the-track">The morning at the track</h3>
+<p>You’ll be busy.</p>
+<ul>
+  <li>Meet up with your mentor. They can help you get going.</li>
+  <li>Before going to registration, check <a href="#t-event-marshal-app">Event Marshal</a> to make sure your Speed Waiver is signed and your <a href="hpde-tech-inspection-form.html">tech form</a> is uploaded.</li>
+  <li>With your driver’s license and helmet (and paper <a href="hpde-tech-inspection-form.html">tech form</a> if you couldn’t upload it), go to registration and check in. They’ll check your Speed Waiver, Tech Form, and helmet. They will apply a sticker to your helmet; leave it on, as it’s valid until the helmet expires. They may have paper schedules if you want one.</li>
+  <li>Your registration packet has your wristband and car number stickers. Put the wristband on your left wrist as it will be checked at pit-out. Leave it on until the end of the event. Your car number will be printed on the envelope label. The first digit is your run group. Novices are usually run group 3 or 4. Your instructor will typically have the same last two digits, so if you are 327, your instructor will be 027 or 0027. Event Marshal will have your assignment too.</li>
+  <li>Place your car number stickers on the driver- and passenger-side rear windows. Place the third set at the top of the rear window on the driver’s side. Press firmly and smooth out any air bubbles to prevent them from ripping off in the 100 mph wind.</li>
+  <li>Take a minute to examine the event schedule in <a href="#t-event-marshal-app">Event Marshal</a>, which can remind you of your meetings, classroom sessions, and on-track sessions. All novice students will go to Tech Inspection, and you must be done there in time to go to the Drivers’ Meeting. Classroom sessions are mandatory, and the schedule is <em>very</em> tight. Most tracks do not have a PA system; check Event Marshal for broadcast announcements.</li>
+  <li>If you are provided a name tag and badge holder, insert your name tag (and a paper schedule, if you got one) and put it on the lanyard. For multi-day events, be sure to use the correct day’s schedule as they may be different.</li>
+  <li>Prepare your car for tech inspection. Empty out the contents—glove box, center console, door pockets, radar detector, garage door opener, and so forth. Remove the driver’s floor mat. If you have a hatchback, the trunk must be completely empty; otherwise, your bolted-down spare tire and any well-secured items may be left inside. For sunny days, you’ll want your sunglasses in the car. Place your belongings on your small tarp and/or in your plastic bins to keep them clean. If it looks like rain, you may wish to place them inside the garage or under someone’s tent; just ask.</li>
+  <li>Clean your windshield. You may be driving directly into the sun.</li>
+  <li>Check the pressure in each tire. If your tires are warm from a long drive up, they should be 2–4 pounds above the upper range of the recommended pressure, found on the driver’s door jamb. (Don’t confuse this with the maximum inflation pressure on the sidewall of the tire; that’s the pressure above which the tire may rupture.) If your tires are cold, they should be at the upper recommended pressure. If in doubt, ask an experienced driver near you.</li>
+  <li>Check the tightness of every single lug bolt or lug nut on each wheel using a torque wrench. Consult your owner’s manual for the correct torque setting. For most cars, a torque setting of 90 ft-lbs (or more for newer cars) is about correct. If you do not own a torque wrench, borrow one. <em>Do not skip this step</em>. Re-torque right before your second run group, after your car has cooled down. (Tightening the lug bolts when your wheels are hot will over-tighten them, possibly ruining the bolts or studs.)</li>
+  <li>Adjust the seat and mirrors as described in the Driving Techniques/Driving Position section.</li>
+  <li>Proceed to the tech inspection line. Check <a href="#t-event-marshal-app">Event Marshal</a> for the time and any announcements. Don’t go to Tech Inspection until you’ve prepared your car as described above. Don’t be late; the volunteer inspectors won’t miss their track time for you. As you wait in the tech inspection line, pull forward until you’re at the front. Stay with your car.</li>
+  <li>Inspectors will check basic safety items, but this is not a substitute for your thorough pre-event professional safety inspection by your mechanic. You will receive a tech inspection sticker on your windshield. Return to your parking spot.</li>
+  <li>Tend to any personal needs. Drink some water, find the bathroom, and explore the paddock. Review the track map in Event Marshal and meet some new friends. Time allowing, your instructor may try to find you so you can chat a bit. Check <a href="#t-event-marshal-app">Event Marshal</a> for announcements.</li>
+  <li>Soon it will be time for the drivers’ meeting. Check the time in <a href="#t-event-marshal-app">Event Marshal</a> and arrive promptly. Stand in front, listen carefully, and note the passing zones. Clap for the organizers; they’ve worked hard. Don’t laugh at their jokes; it only encourages them. Then find the classroom and the staging area where you’ll meet your instructor (ask anyone).</li>
+  <li>Report to class. Your first classroom session will review vital things that you must know, such as the flags, the track map, the passing zones, and the basics of driving the car on the track.</li>
+</ul>
+
+<h3 id="t-your-first-session">Your first session</h3>
+<ul>
+  <li>Go to your car and start it. It’s good to warm up the motor a bit before driving on track. Fully turn off automatic braking and lane drift correction, if your car has them. Leave any stability or traction control enabled.</li>
+  <li>Ensure that you have your helmet, and drive the car to the staging area. Leave the car running, turning it off only after it’s fully warmed up, about 5 minutes after the water temperature reads normal. You will meet your instructor, who will briefly chat about your experience and your car. While not required, we recommend that the instructor drive the first 2–3 laps in your car to help familiarize you with the track and the pit-out and pit-in procedures. Your instructor will provide you with an in-helmet communicator. Put on your helmet, then glasses (if any), then, before fastening the helmet strap, slide the ear speaker to be directly over your ear. Orient the microphone to be on your chin, just under your lower lip. Then fasten your chin strap. Don’t pull on the wire.</li>
+  <li>Lower the driver’s and instructor’s side windows and close any sunroof.</li>
+  <li>After your introductory laps, it’s time for you to drive! Switch seats. Your instructor will have tried to avoid adjusting your seat and mirrors, but may have made some changes. Readjust them. Fasten your seat belt as tightly as possible, low and across your hips, pulling out any slack. Follow your instructor’s instructions and proceed to pit-out, where they will check your wristband and remind you to double-check your chin strap. See <a href="#t-how-to-enter-the-track">How to enter the track</a>. Now your homework will pay off. You will know where the track goes even when you can’t see around the turn or over the crest. You will likely have more fun than you’ve had in years, maybe ever.</li>
+  <li>The checkered flag signals the end of your session. Drive at a pace that is slow enough to avoid much braking but brisk enough to get off the track promptly. You will have a partial or complete cool-down lap, depending upon the track. Some corners require very heavy braking; this cool-down lap helps your brakes cool to prevent problems. Drive the proper line and wave to each flagger, as it thanks them and helps teach you where they are.</li>
+  <li>Cool your head down too. This lap is your opportunity to discuss your driving with your instructor. If you would like either more or less feedback from your instructor, discuss that. Your debriefing should be completed by the time you reach Pit Road.</li>
+  <li>Signal and pit in as described in <a href="#t-how-to-leave-the-track">How to leave the track</a>. If your instructor has another student in the upcoming run session, drop them off <em>without delay</em>.</li>
+  <li>If your vehicle is being driven in the next track session by a co-driver, stop your car at the end of the line of cars forming the next Run Group session. Carry out driver and instructor changes. Otherwise, return to your parking spot, following any traffic flow instructions given during the drivers’ meeting. The paddock speed limit is 10 mph. Manual transmission cars should gently coast to a stop and be turned off using little or no brake. Do <em>not</em> engage the parking brake as it may stick on. If your schedules permit, take additional time to discuss your run session and set goals for the next one.</li>
+</ul>
+
+<h3 id="t-throughout-the-track-day">Throughout the track day</h3>
+<p>Keep on top of your schedule and drink to stay hydrated (even in cool weather).</p>
+<ul>
+  <li>There may be a scheduled lunch break, or you may need to grab lunch as your schedule permits. If you need to leave the track for food, you may wish to carpool with an experienced driver who knows where to go for quick, reasonable food. Alternatively, pack your lunch. This is a good time to refuel your car if needed.</li>
+  <li>Recheck your lug bolt torque (after cooling off) and tire pressures at least once during the day.</li>
+  <li>One of the thrills for most new track drivers is taking a ride in an instructor’s car. You may be able to coordinate this with your instructor. Otherwise, ask any available instructor for a ride. While this experience is optional, most find it thrilling and educational. Pay attention to the instructor’s line and smoothness with hands and feet. The instructor will rely on extensive experience to drive much faster than your skills allow and pass in areas where you are not allowed. <strong>Don’t imitate instructor-level speeds</strong> and braking points when you return to the driver’s seat. It’s not uncommon to feel queasy when riding as a passenger (ask any instructor), so ask to enter Pit Road and be let out if you begin to feel unwell.</li>
+</ul>
+
+<h3 id="t-end-of-day-at-the-track">End of day at the track</h3>
+<p>As the day goes on, you may become fatigued. If you feel you are too tired or distracted to drive well, tell your instructor and call it a day. Most schedules allow for four or five 20–30-minute sessions, which you will likely find exhausting.</p>
+<ul>
+  <li>Be aware of the so-called “red mist,” which can set in when you are fatigued and in the excitement of high-speed driving, causing you to make an overly aggressive driving error.</li>
+  <li>Clean up any fluid spills or trash. Take any old car parts home with you. The track charges an exorbitant cleanup fee, which will be passed on to you.</li>
+  <li>Remove your car numbers (as they tend to attract police) and pack up your car. If you got a badge holder, return it to the registration area. Say goodbye to your instructor and mentor, and drive home safely. You have been driving at well over the normal speed limit, so the highway may seem initially leisurely. Take care because the police know this too and may be patrolling the area around the track. When driving through towns and residential areas, remember that your behavior reflects on our club, and that continued track operation relies on good rapport with the local residents.</li>
+  <li>If any maintenance items came up at the track, tend to them promptly at home. Check your brake pads and tires to be sure they are adequate for your street driving. Your car may have received some black marks from rubber “marbles” bouncing up and hitting the car. These may be removed with bug-and-tar remover. You may also find quite a bit of brake pad dust on your wheels and sides of your car.</li>
+  <li>You will receive emails from <a href="https://drivingevals.com">Driving Evals</a> with instructions for how to evaluate your instructor online, and how to read your instructor’s evaluation of you.</li>
+  <li>Sign up for your next event and tell your friends how much fun you had.</li>
+</ul>
+</section>
+
+<section id="checklists">
+<h2>Preparation—Checklists of What You Need to Get and Do</h2>
+
+<h3 id="t-as-soon-as-youre-accepted-into-the-event">As soon as you’re accepted into the event</h3>
+<ul class="check">
+  <li>Install the <a href="#t-event-marshal-app">Event Marshal</a> app on your phone</li>
+  <li>Study this guide</li>
+  <li>Read the <a href="hpde-procedures-and-rules.html">Procedures and Rules</a></li>
+  <li>Read the <a href="track-information.html">track-specific guide</a></li>
+  <li>Make arrangements for a helmet (reserve, borrow, or buy)</li>
+  <li>Schedule a tech inspection 3–4 weeks before the event with a competent mechanic</li>
+</ul>
+
+<h3 id="t-3-4-weeks-before-the-event">3–4 weeks before the event</h3>
+<ul class="check">
+  <li>Partially fill out, then print, the <a href="hpde-tech-inspection-form.html">Pre-Event Tech Inspection Form</a>.</li>
+  <li>Have your inspection, as described in the Logistics section. Bring the form and have it completed, then sign the bottom as participant.</li>
+  <li>Upload the completed and signed form to <a href="#t-event-marshal-app">Event Marshal</a>.</li>
+  <li>Collect everything on your To-Bring list.</li>
+  <li>Study the <a href="track-information.html">track map</a> and watch track videos.</li>
+</ul>
+
+<h3 id="t-to-bring-list-for-you">To-Bring List for you</h3>
+<ul class="check">
+  <li>Completed and signed <a href="hpde-tech-inspection-form.html">Pre-Event Tech Inspection Form</a>, uploaded to <a href="#t-event-marshal-app">Event Marshal</a></li>
+  <li>Approved helmet (if not borrowing one)</li>
+  <li>Long pants and short- or long-sleeved shirt. Avoid synthetic materials.</li>
+  <li>Rain clothes (jacket and pants, or poncho) and umbrella</li>
+  <li>Lace-up shoes with socks. We recommend a snug-fitting, thin-soled shoe. No big boots or open-toed shoes.</li>
+  <li>Spare clothes in case of rain, cold, or heat. In warm weather, include a T-shirt and shorts for when you aren’t driving. Some people enjoy driving home in fresh underwear and socks.</li>
+  <li>Optional ice chest with beverages, snacks, and perhaps your lunch</li>
+  <li>Hat for sun protection</li>
+  <li>Sunglasses</li>
+  <li>Sunscreen</li>
+  <li>Wallet and cash for lunch</li>
+  <li>Wristwatch (easier to check than your phone)</li>
+  <li>Phone with the <a href="#t-event-marshal-app">Event Marshal</a> app installed</li>
+  <li>Spare car keys</li>
+  <li>Suitcase if staying overnight</li>
+  <li>Personal medications (prescription and perhaps a few basic first-aid items)</li>
+  <li>Extra prescription eyeglasses</li>
+  <li>Hand wipes or sanitizer if desired. All tracks we visit have bathrooms with running water, and usually additional portable toilets.</li>
+  <li>Plastic tarp and/or waterproof plastic bin to protect your belongings from rain and dirt. Bungee cords will hold the tarp down in the wind. Some tracks have no place to store your belongings out of the rain.</li>
+  <li>Collapsible lounge chair (optional, but you may get tired of standing around)</li>
+  <li>Pen and paper for note-taking</li>
+</ul>
+
+<h3 id="t-to-bring-for-your-car">To bring for your car</h3>
+<ul class="check">
+  <li>Torque wrench with socket for your lug bolts (if you own one, otherwise borrow one at the track)</li>
+  <li>Tire pressure gauge (dial or digital type preferred as the stick types are inaccurate)</li>
+  <li>Window cleaner and paper towels to clean your windshield</li>
+  <li>Basic automotive hand tools. Extensive tools aren’t necessary on your first day because you can borrow tools.</li>
+  <li>Flashlight (for looking into the recesses of your car in the event of car trouble)</li>
+  <li>Mechanic’s work gloves and/or latex gloves (optional, but helpful in keeping your hands clean)</li>
+  <li>Extra motor oil and brake fluid, if you think you might need them</li>
+  <li>Small battery-powered tire inflator (optional)</li>
+</ul>
+
+<h3 id="t-to-leave-at-home">To leave at home</h3>
+<ul class="check">
+  <li>Anything in your car that you don’t absolutely need, such as floor mats, junk in your trunk, trash, child car seats—anything that isn’t bolted down or necessary</li>
+  <li>Radar detector if traveling to Canada, where they are prohibited</li>
+  <li>Weapons or firearms</li>
+  <li>Illegal drugs</li>
+  <li>Drones and ’copters</li>
+  <li>Children, pets, or guests who aren’t self-sufficient, unless someone else can tend to them</li>
+  <li>Anything that can’t get a bit wet or dirty (<em>e.g.,</em> fancy leather suitcase)</li>
+  <li>Distracting thoughts and worries</li>
+</ul>
+</section>
+
+<section id="study">
+<h2>Study Materials—Stuff to Understand and Remember</h2>
+<p>To have the best time possible, study this material. It’s a lot. We know. You don’t have to memorize everything, but start studying early.</p>
+
+<h3 id="t-flags">Flags</h3>
+<p>While you’re a novice, your instructor will initially watch the flags for you.</p>
+<p>Flag stations are located at specific corners and elsewhere around the track. At these stations, corner workers watch the cars and monitor the track’s condition. When problems arise, the workers display or wave signal flags to warn the drivers of danger ahead before they encounter it. Some tracks have flagging lights in addition. The flag and <em>how</em> it’s displayed communicate specific situations and command specific responses from the driver. In order to make this event safe for you and other drivers, you must know where the flag stations are, watch for the signal flags, and know what the flags mean. The flags will also be demonstrated in the first novice classroom session.</p>
+<ul class="flags">
+  <li>
+    <svg viewBox="0 0 63 42" role="img" aria-label="Yellow flag"><rect width="63" height="42" fill="#FCD116"/></svg>
+    <div><p><b>CAUTION! SLOW DOWN. NO PASSING.</b></p>
+    <p>The <strong>YELLOW FLAG</strong> indicates trouble on the track, either on-track incidents or other conditions that threaten the safety of the event. <strong>No passing and slow down</strong> in the area in which the yellow flag is displayed.</p>
+    <p>A <strong>WAVING YELLOW FLAG</strong> indicates immediate danger—the more vigorously waved, the greater the danger. <strong>No passing. Be prepared to stop</strong>. The waving yellow flag is the first and immediate response by corner workers to any incident.</p>
+    <p>A <strong>STANDING YELLOW FLAG</strong> indicates a hazard ahead. <strong>Reduce speed. No passing</strong>. It may also be used to indicate no passing on the warm-up and cool-down laps.</p>
+    </div></li>
+  <li>
+    <svg viewBox="0 0 63 42" role="img" aria-label="Blue flag with yellow diagonal stripe"><rect width="63" height="42" fill="#1D4ED8"/><path d="M-4 45L67 -3" stroke="#FCD116" stroke-width="7"/></svg>
+    <div><p><b>A CAR WANTS TO PASS</b></p>
+    <p>The <strong>PASSING FLAG</strong> (Blue with Diagonal Yellow Stripe) indicates that perhaps a car behind you wishes to pass. You should consider if it’s safe and appropriate to give that driver a point-by. It’s not a mandate to let the car behind you pass, as the decision is yours. If you decide to let the car behind you pass, begin to execute a safe passing maneuver, including an appropriate point-by, at the next safe opportunity in a designated passing zone. Stay on line and lift slightly if necessary to help faster vehicles pass safely.</p>
+    </div></li>
+  <li>
+    <svg viewBox="0 0 63 42" role="img" aria-label="White flag"><rect width="63" height="42" fill="#fff"/></svg>
+    <div><p><b>SLOW CARS</b></p>
+    <p>The <strong>WHITE FLAG</strong> indicates that a slower vehicle is entering or is already on the track. At some tracks, the white flag is used whenever a car re-enters the track from Pit Road. It may also indicate the presence of slow-moving emergency vehicles on the track.</p>
+    </div></li>
+  <li>
+    <svg viewBox="0 0 63 42" role="img" aria-label="Checkered flag"><rect width="63" height="42" fill="#fff"/><path fill="#0B0B0B" d="M0 0h10.5v10.5h-10.5zM21 0h10.5v10.5h-10.5zM42 0h10.5v10.5h-10.5zM10.5 10.5h10.5v10.5h-10.5zM31.5 10.5h10.5v10.5h-10.5zM52.5 10.5h10.5v10.5h-10.5zM0 21h10.5v10.5h-10.5zM21 21h10.5v10.5h-10.5zM42 21h10.5v10.5h-10.5zM10.5 31.5h10.5v10.5h-10.5zM31.5 31.5h10.5v10.5h-10.5zM52.5 31.5h10.5v10.5h-10.5z"/></svg>
+    <div><p><b>END OF SESSION</b></p>
+    <p>The <strong>CHECKERED FLAG</strong> will be displayed at designated flagging stations at the conclusion of the run group’s track session. After receiving the checkered flag, you may see a standing yellow flag at every flag station you reach. Do not pass other cars and do not try to squeeze in an extra lap. Proceed around the track at reduced speed to cool your brakes and debrief with your instructor.</p>
+    </div></li>
+  <li>
+    <svg viewBox="0 0 63 42" role="img" aria-label="Black flag"><rect width="63" height="42" fill="#0B0B0B"/></svg>
+    <div><p><b>RETURN TO PIT ROAD</b></p>
+    <p>The <strong>BLACK FLAG</strong> is used as a warning to a particular driver. Upon direction from Control, certain designated flagging stations will display the black flag and point it at the offending car. If you receive the black flag, acknowledge with a hand wave, proceed to Pit Road and report directly to Control. The black flag may indicate either mechanical trouble or incorrect driving. Extremely careless, unsafe behavior or failure to respond to a black flag may result in ejection from the event. Flag stations must report all safety problems to Control.</p>
+    <p>A <strong>STANDING BLACK FLAG</strong> is also used to indicate that all cars must smoothly and safely exit the track, usually to clear a disabled car.</p>
+    </div></li>
+  <li>
+    <svg viewBox="0 0 63 42" role="img" aria-label="Yellow and red striped flag"><rect width="63" height="42" fill="#FCD116"/><path d="M9 0h9v42H9zM27 0h9v42H27zM45 0h9v42H45z" fill="#D7262E"/></svg>
+    <div><p><b>SLIPPERY!</b></p>
+    <p>The <strong>DEBRIS FLAG</strong> (Red and Yellow Vertical Stripes) indicates that there is an obstacle on the track you should avoid, such as slippery fluids, a cone, car parts, dirt, or an animal. <strong>No Passing. Slow Down</strong>. Reduce speed until you understand the obstacle. This flag may be pulled in after you’ve seen it, yet the obstacle remains. If you see the debris flag again, it may be a different obstacle.</p>
+    </div></li>
+  <li>
+    <svg viewBox="0 0 63 42" role="img" aria-label="Red flag"><rect width="63" height="42" fill="#D7262E"/></svg>
+    <div><p><b>STOP (US) OR RETURN TO PIT ROAD (CANADA)</b></p>
+    <p>The <strong>RED FLAG</strong> is waved to indicate serious trouble on the track. It is displayed only when Control determines that an on-track incident or condition requires that the event be stopped. It will be displayed at all flag stations simultaneously. <em>Do not slam on the brakes</em>, but rather first check your mirrors for cars following closely behind you.</p>
+    <p><strong>US</strong>—<strong>All cars must promptly come to a controlled stop.</strong> Bring your car smoothly to a stop on the track, off-line and within sight of a flagging station.</p>
+    <p><strong>Canada</strong>—<strong>All cars must go to Pit Road</strong> and await instructions.</p>
+    </div></li>
+  <li>
+    <svg viewBox="0 0 63 42" role="img" aria-label="Black flag with orange disc"><rect width="63" height="42" fill="#0B0B0B"/><circle cx="31.5" cy="21" r="13" fill="#F97316"/></svg>
+    <div><p><b>BROKEN CAR</b></p>
+    <p>Rarely used, the <strong>MEATBALL</strong> (Black with Orange Circle) is a special version of the black flag specifically indicating a mechanical problem. Slow down and drive off line. If you are trailing fluid, pull off the track and stop to avoid a lengthy and expensive cleanup. Otherwise, return to Pit Road and report directly to Control, just as for the regular black flag.</p>
+    </div></li>
+</ul>
+
+<h3 id="t-how-to-enter-the-track">How to enter the track (Pit-Out procedure)</h3>
+<p>So you and your instructor are ready to go out on the track. Your instructor will direct you out onto Pit Road. Using a prudent speed, you’ll proceed down Pit Road where a worker may stop you, perhaps check your wristband, and wave you onto the track. The White Flag may be waved for you to warn other cars of your entry onto the track.</p>
+<p>Following your instructor’s instructions, you’ll briskly accelerate up to track speed and merge in with any fast-moving cars already on the track. Many tracks have a lane separated from the main track by a yellow “blend line,” which you may not cross on your pit-out lap.</p>
+
+<h3 id="t-how-to-leave-the-track">How to leave the track (Pit-In procedure)</h3>
+<p>A turn or two before the track’s exit onto Pit Road, place your left hand out the window, forearm pointing up, and make a fist. Drive the normal line (unless otherwise instructed) until you reach the Pit Road exit. If you are leaving a hot track (<em>i.e.,</em> other cars are still driving at speed), drive as quickly as you are comfortable to avoid inconveniencing others. Enter Pit Road, check your mirrors, and smoothly decelerate to a prudent Pit Road speed, about 35 mph, depending upon the track. You can take your hand in now. Proceed to the instructor drop-off area. Your instructor will tell you where to go.</p>
+
+<h3 id="t-how-to-pass-and-be-passed">How to pass and be passed</h3>
+<p>The passing zones will be discussed in the drivers’ meeting and may also be defined in the <a href="track-information.html">track-specific guide</a>. Most passing zones are long straights. Passing is allowed only:</p>
+<ul>
+  <li>in designated passing zones,</li>
+  <li>when authorized by a point-by given by the car being passed,</li>
+  <li>when track flags allow passing (i.e., no YELLOW, RED, BLACK, DEBRIS, or CHECKERED), and</li>
+  <li>when your good judgment deems it safe.</li>
+</ul>
+<p>In the turn just before a passing zone, check your mirrors to see if a car is waiting to pass you. Complete the turn just before the passing zone, then <em>immediately</em> give the point-by hand signal. To authorize the car to pass on your left, point straight out your window with your left hand. To authorize the car to pass on the right, point up and over the top of your car with your left hand.</p>
+<p>If your car has more power than the car behind you, you may need to facilitate the pass by gently easing off the throttle. Remain on line and <em>don’t abruptly lift</em> off the throttle as the trailing car may not be expecting this. Generally this means that you should be passed on your left immediately after a left-hand turn (and on your right immediately after a right-hand turn); however, both sides are allowed in any passing zone.</p>
+<p>Don’t race the car to the next corner.</p>
+<p>Give a distinct point-by for each car you intend to let pass. Three passing cars? Then three point-bys. Your instructor will help you get comfortable giving and taking point-bys. Don’t fret about cars behind you. They aren’t hassling you.</p>
+<p>A car right behind you got there because it is faster. Giving lots of point-bys will make you a hero; withholding point-bys will garner irritated glares and, eventually, a black flag.</p>
+<p>If the pass does not happen during the designated passing zone, the passing signal given is still valid until the pass is eventually made at the next passing zone, unless the pass is waved off with a to-and-fro hand signal from the car behind. You must allow passing room as described in the <a href="hpde-procedures-and-rules.html">Procedures and Rules</a>.</p>
+
+<h3 id="t-the-track-map-and-video">The track map and video</h3>
+<p>Spend some quality time watching track videos while referring to the <a href="track-information.html">track map</a>. Eventually, you will be able to close your eyes and visualize driving a lap of the track. You should be able to do this in real time, so that one mental lap takes about 2–3 minutes. Your visualization should be from the driver’s perspective behind the wheel, not from an aerial view, such as a track map shows. Notice not only where the track goes, but where the car is placed before, during, and after each turn. Note the location of the flagging stations, but don’t focus too much on them because your instructor will be watching them too. This advanced study will greatly ease your first driving day and allow you to focus your learning on driving technique, rather than struggling with the track layout.</p>
+
+<h3 id="t-waivers">Waivers</h3>
+<p>You must read, understand, and sign two waivers. The club uses Speed Waiver, which arrives as a text message. Follow the link to review and sign the waiver and take your photo with your phone. You will also be required to sign a track waiver, which varies from track to track.</p>
+
+<h3 id="t-advice">Advice</h3>
+<p>Some well-honed tips from those with lots of track days:</p>
+<ul>
+  <li>Read and follow the Driving Techniques (see below): look ahead at where you want to go (not what you want to avoid), don’t brake hard and turn at the same time, keep your hands at 9 and 3 o’clock (and not resting on the gear shift lever), keep your left foot on the dead pedal, and know what to do in a spin.</li>
+  <li>Study the <a href="track-information.html">track map and description</a>, driving techniques, and jargon before you get to the track.</li>
+  <li>Listen more than you talk. Ask questions.</li>
+  <li>Drive slowly at first. Work on driving the line, being smooth, and consistently hitting your reference marks. Speed will come later. If you miss your reference marks a couple of turns in a row, slow down; you’re probably trying too hard. No one cares how fast you go; there’s no trophy at the end of the day.</li>
+  <li>Don’t follow the line of the car in front of you. If they make a mistake, you’ll follow them right off the track. Drive your own (correct) line.</li>
+  <li>After you’ve pointed a faster car by, don’t try to follow at its faster pace. Drive at your own pace.</li>
+  <li>Do not abruptly lift off the throttle in a turn. You will invite a spin. See Trailing-Throttle Oversteer in the glossary.</li>
+  <li>Avoid the “money shift.” Don’t rush your shift, but rather make it slow enough to be deliberate. Make sure you are in the right gear before letting out the clutch. If you shift at redline from, say, 3rd gear into what you hope is 4th, but really is 2nd, the transmission will force the engine to exceed its redline. The electronic rev limiter won’t help you. If you discover your mistake before letting the clutch all the way out, you may save your engine. This isn’t a race, so don’t risk your engine by rushing.</li>
+  <li>Relax. Breathe. Avoid holding your breath in turns. Relax your hands on the straights as nerves will tighten your grip on the wheel. The nervousness will dissipate with experience.</li>
+  <li>Check your ego. Unless you have previous motorsports experience, you are not a good driver. Yet.</li>
+  <li>If you don’t click with your instructor, ask for another one. No one’s feelings will be hurt.</li>
+  <li>Don’t worry if you’re not very mechanically inclined. Beyond tire pressures and checking the tightness of your lug bolts with a torque wrench, it’s unlikely that your car will need any maintenance during the day. Over time, many track enthusiasts learn how to do common tasks, such as changing brake pads. That may come with time, but you need not be concerned about looking like a klutz with tools. First, no one cares. Second, someone will probably be glad to help you.</li>
+  <li>Stay hydrated, even if it isn’t really hot. Use the bathroom before your session as it’s hard to drive with your legs crossed.</li>
+</ul>
+
+<h3 id="t-glossary-of-driving-terms-and-jargon">Glossary of Driving Terms and Jargon</h3>
+<p>You and your instructor need a common vocabulary to communicate fluently. Terms in <strong>bold</strong> should be memorized; they are used in-car and should be instantly understood. If your instructor tells you to “unwind,” and you relax and put your hands behind your head, you both will be in for either a very long or very short day.</p>
+<dl>
+  <dt><strong>APEX</strong></dt>
+  <dd>The point just past the middle of the turn where the car comes closest to the inside edge of the track.</dd>
+  <dt><strong>BOTH FEET IN</strong></dt>
+  <dd>To depress both the clutch and the brake <em>hard</em> to stop a spinning car. “If you spin, both feet in.” (Automatic transmission: press brake only.)</dd>
+  <dt>BRAKE OVERSTEER</dt>
+  <dd>Oversteer caused by excessive trail braking or by applying the brakes while turning.</dd>
+  <dt><strong>BREATHE</strong></dt>
+  <dd>To <em>slightly</em> relieve pressure on the throttle.</dd>
+  <dt>CAMBER</dt>
+  <dd>The lateral grade (<em>i.e.,</em> tilt) of the roadway.</dd>
+  <dt>CONTACT PATCH</dt>
+  <dd>The portion of a tire coming in contact with the road.</dd>
+  <dt>COOL-DOWN LAP</dt>
+  <dd>The final lap before entering the pits at the end of the driving session.</dd>
+  <dt><strong>CRAB/CHEAT</strong></dt>
+  <dd>To gradually leave the outside edge of the track before reaching the turn-in point. Wastes road width, tightening the corner. May lead to an early apex. <em>Bad</em>.</dd>
+  <dt>EARLY APEX</dt>
+  <dd>Apex in which the car reaches the inside edge of the track too soon in the corner. Usually caused by early turn-in. The car may run out of track at the track-out point. <em>Very</em> bad.</dd>
+  <dt><strong>EASE ON/EASE OFF</strong></dt>
+  <dd>To smoothly add or remove throttle input.</dd>
+  <dt>FRICTION CIRCLE</dt>
+  <dd>A graph on which the cornering, braking, and acceleration forces of a car are plotted.</dd>
+  <dt>HEEL &amp; TOE</dt>
+  <dd>A method of simultaneously downshifting and braking.</dd>
+  <dt>LATE APEX</dt>
+  <dd>Apex in which the car reaches the inside edge of the track too late in the corner. Usually caused by late turn-in. The car will not need all the track width at exit. Slow but safe.</dd>
+  <dt><strong>LIFT</strong></dt>
+  <dd>To remove throttle input partially or completely. An abrupt lift when the steering wheel isn’t straight will invite a spin.</dd>
+  <dt><strong>THE LINE</strong></dt>
+  <dd>The optimized path around the track.</dd>
+  <dt><strong>OVERSTEER</strong></dt>
+  <dd>A condition where the rear tires are sliding laterally more than the front tires in a turn.</dd>
+  <dt>PASSING ZONE</dt>
+  <dd>A portion of the track designated for overtaking (passing).</dd>
+  <dt><strong>PINCH</strong></dt>
+  <dd>To add steering input while turning (such as when making up for an early apex) or alternatively to not allow the car to drift out to the track-out point. Invites a spin.</dd>
+  <dt><strong>PIT-IN SIGNAL</strong></dt>
+  <dd>A closed-fist left-hand signal given by the driver of a vehicle warning that he or she is traveling slowly, whether about to enter the pits or not.</dd>
+  <dt><strong>POINT-BY</strong></dt>
+  <dd>A pointing left-hand signal given by the driver to indicate on which side another car should pass.</dd>
+  <dt>POWER OVERSTEER</dt>
+  <dd>Oversteer caused by applying too much throttle too soon.</dd>
+  <dt>RED MIST</dt>
+  <dd>Over-aggressive judgment caused by the excitement and fatigue of track driving. Also known as Helmet Fire.</dd>
+  <dt><strong>REFERENCE POINT</strong></dt>
+  <dd>A landmark used by the driver to initiate braking, turn-in, apex, or track-out. Also known as a mark, as in “hitting your marks.”</dd>
+  <dt>ROTATION</dt>
+  <dd>The turning of a car by using brakes and/or throttle. See trailing-throttle oversteer, trail brake, and weight transfer. Controlled rotation is an advanced technique. Uncontrolled rotation is <em>bad</em>.</dd>
+  <dt>SKID PAD</dt>
+  <dd>A circular training course that provides a driver with a perpetual corner.</dd>
+  <dt><strong>SPIN</strong></dt>
+  <dd>A condition where the tires have lost traction and the vehicle is spinning around its vertical axis.</dd>
+  <dt><strong>SQUEEZE</strong></dt>
+  <dd>To smoothly add more throttle.</dd>
+  <dt><strong>STAY IN/STAY OUT</strong></dt>
+  <dd>A command given by an instructor asking the driver to either keep the car closer to the inside of the corner (STAY IN), or position the car closer to the outside of the corner (STAY OUT).</dd>
+  <dt>STRING RULE</dt>
+  <dd>Rule that as you increase one input, another must be decreased, as if connected by a string. Examples include unwinding as you squeeze on power or coming off the brake as you turn in.</dd>
+  <dt>THRESHOLD BRAKE</dt>
+  <dd>To use 100% of the car’s braking ability in a straight line. Just shy of wheel lock-up (skid) or ABS (Antilock Brake System) activation.</dd>
+  <dt><strong>TRACK-OUT</strong></dt>
+  <dd>The exit point of a corner where the car passes close to the outside edge of the track.</dd>
+  <dt>TRAIL BRAKE</dt>
+  <dd>To intentionally use some brakes, in diminishing amounts, from the turn-in point toward the apex, to induce rotation.</dd>
+  <dt>TRAILING-THROTTLE OVERSTEER</dt>
+  <dd>Oversteer caused by abruptly lifting off the throttle as the car is turning.</dd>
+  <dt><strong>TURN-IN</strong></dt>
+  <dd>The entry point of a corner where the driver first turns the steering wheel.</dd>
+  <dt>TYPE I TURN</dt>
+  <dd>A turn that leads directly onto a straight. Considered the most important type.</dd>
+  <dt>TYPE II TURN</dt>
+  <dd>A turn at the end of a straight. Considered less important.</dd>
+  <dt>TYPE III TURN</dt>
+  <dd>A turn that connects two other turns (does not lead onto or end a straight). Considered the least important. Often a “throwaway turn,” implying that the fastest line doesn’t follow the classic turn-in / apex / track-out line.</dd>
+  <dt><strong>UNDERSTEER</strong></dt>
+  <dd>A condition where the front tires are sliding laterally more than the rear tires in a turn.</dd>
+  <dt><strong>UNWIND</strong></dt>
+  <dd>To return the steering wheel to the center position.</dd>
+  <dt>WEIGHT TRANSFER</dt>
+  <dd>Change in the car’s distribution of weight on each of the four tires as a result of lateral (sideways) or longitudinal (front/back) acceleration.</dd>
+</dl>
+</section>
+
+<section id="techniques">
+<h2>Driving Techniques—How to Drive on the Track</h2>
+<p>While there are many advanced and varied techniques, focusing on a small set of essentials will help you get the most out of your first track day.</p>
+
+<h3 id="t-driving-position">Driving Position</h3>
+<p>Position the seat so that you can comfortably reach the pedals, including being able to fully depress the clutch. For your safety, lower the seat so that you have at least a fist of room above your helmet. Adjust the back of the seat so that you can drape your wrist on top of the wheel without your shoulders coming off the seat back. If your chest is closer than 12″ from the airbag, recline the seat slightly. Place your hands at the 3 and 9 o’clock positions. This is where you will keep them while driving.</p>
+<p>Adjust your side mirrors so that you just barely <em>cannot</em> see your car in your side mirrors. With this adjustment, an overtaking car should move from the rearview mirror to the side mirror to your peripheral vision without a blind spot.</p>
+
+<h3 id="t-brake-or-turn-pick-one">Brake, turn, or a little of both</h3>
+<p>Your car can brake at 100% of its ability. It can turn at 100% of its ability. It can’t do both at 100% at the same time. As a novice, you will do most of your braking in a straight line. As you turn in, you’ll gradually release the rest of the brakes, just as you might do on an exit ramp. Once you are fully turning, don’t use the brakes unless you are spinning or need to completely stop. And last, you must be gentle in applying power (easing onto the throttle) as you exit the turn and unwind the wheel.</p>
+
+<h3 id="t-going-through-a-turn">Going through a turn</h3>
+<figure class="photo turn">
+<svg viewBox="0 0 600 480" role="img" aria-label="Diagram of the line through a right-hand turn, marking the braking point, turn-in, apex, and track-out.">
+  <path fill="#eceef3" d="M10 480V172A160 160 0 0 1 170 12H600V102H180A80 80 0 0 0 100 182V480Z"/>
+  <path fill="none" stroke="#333" stroke-width="3" d="M10 480V172A160 160 0 0 1 170 12H600M100 480V182A80 80 0 0 1 180 102H600"/>
+  <path fill="none" stroke="#EF3B2A" stroke-width="6" d="M20 480V316A247 247 0 0 1 133 109A540 540 0 0 1 426 22H575"/>
+  <path fill="#EF3B2A" d="M572 11L596 22L572 33Z"/>
+  <path fill="none" stroke="#006FB9" stroke-width="2.5" d="M20 440L180 420M20 316L180 296M133 109L208 204M426 22L456 136"/>
+  <g fill="#414A9F" stroke="#fff" stroke-width="2"><circle cx="20" cy="440" r="9"/><circle cx="20" cy="316" r="9"/><circle cx="133" cy="109" r="9"/><circle cx="426" cy="22" r="9"/></g>
+  <g fill="#006FB9" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="bold"><text x="188" y="430">Braking point</text><text x="188" y="306">Turn-in</text><text x="216" y="224">Apex</text><text x="406" y="166">Track-out</text></g>
+</svg>
+</figure>
+<p>Most turns will have the key reference points of turn-in, apex, and (sometimes) track-out marked with orange traffic cones. You will likely be at full throttle (gas pedal to floor) as you approach the turn.</p>
+<ul>
+  <li>Position the car on the outer side of the track.</li>
+  <li>Smoothly come off the throttle and brake in a straight line, starting at your braking reference point. Your instructor will help you find this.</li>
+  <li>If you have a manual transmission, downshift as you approach the turn-in point. Let the clutch out gently to avoid lurching. Complete your downshift before the turn-in point.</li>
+  <li>At the turn-in point, continue to release the brakes and smoothly turn the wheel to bring the car to the inner side of the track at the apex.</li>
+  <li>Apply a small amount of throttle to maintain your speed and bring your inside wheels close to the inner edge of the pavement at the apex.</li>
+  <li>Smoothly ease on the throttle and allow the car to drift to the outer side of the track at the track-out point.</li>
+  <li>As you approach the track-out point, smoothly unwind the wheel back to straight and smoothly press the gas pedal to the floor (or as desired).</li>
+</ul>
+
+<h3 id="t-looking-ahead">Looking ahead</h3>
+<p>It is a natural reaction to look right in front of the car. Imagine that you walked through an airport looking only straight down. You’d bump into people, not be able to find the gate, and walk a crooked path. By looking ahead as you drive, your hands will naturally steer the car where you want it to go, in a smooth path with many fewer steering correction wiggles. In addition, you’ll see problems ahead far before you get to them.</p>
+<p>The correct line through a turn has a series of reference points (orange cones, brake reference numbers, cracks in the pavement, whatever). These mark the braking point, turn-in point, apex, and track-out point. As you approach one of these reference points, but before you get there, turn your attention to the next reference point. For example, as you are braking and approaching the turn-in point, but before you actually turn the wheel, start looking at the apex.</p>
+
+<h3 id="t-if-things-dont-go-as-planned">If things don’t go as planned</h3>
+<p>Your instructor is there to help you avoid driving mistakes. But no one is perfect, so you need to know what to do if things go wrong.</p>
+<p>If you’ve <strong>early-apexed</strong> or misjudged the track-out point and put the outer <strong>two wheels off</strong> the pavement:</p>
+<ul>
+  <li>Immediately unwind the wheel to keep two wheels off the track.</li>
+  <li>Smoothly come off the throttle and allow the car to slow down. If you need to brake, do it very gently.</li>
+  <li>Only when the car is slow and straight, gently steer back onto the track. Don’t do this too soon or the car may abruptly jut across the track and go off on the other side.</li>
+</ul>
+<p>If the car <strong>understeers</strong> and the front of the car starts pointing away from where you want to go:</p>
+<ul>
+  <li>Smoothly ease off the throttle a little. The front of the car will “tuck back in” and resume turning.</li>
+  <li>Don’t turn the wheel more. You may even need to unwind slightly.</li>
+</ul>
+<p>If the car <strong>oversteers</strong> and the rear of the car starts sliding out:</p>
+<ul>
+  <li>Immediately and abruptly steer the other way to keep the front tires pointed where you want to go. This is one time when you do not attempt to be smooth.</li>
+  <li>Don’t suddenly lift off the throttle, as this will make it worse.</li>
+  <li>If you’ve just lifted off the throttle, add a little more throttle (because you’re experiencing trailing-throttle oversteer).</li>
+  <li>If you have been easing onto the throttle (squeezing on power), breathe off the throttle gently to restore rear traction (because you’re experiencing power oversteer).</li>
+  <li>If you have been braking, smoothly come off the brake to allow the rear of the car to regain traction (because you’re experiencing brake oversteer).</li>
+  <li>If you have successfully “caught” the car, immediately straighten the wheel out to avoid the car snapping in the opposite direction. Be prepared to countersteer in the other direction.</li>
+  <li>If the oversteer slide progresses and it becomes clear that you cannot catch the spin, immediately put both feet in—that is, simultaneously depress the clutch and brake—HARD! Don’t release the brake until the car has completely stopped.</li>
+</ul>
+<p><strong>After any spin, or if you put two or more wheels off,</strong> return to Pit Road as soon as you safely can for a safety check and a chat with Control. Don’t wait for the black flag.</p>
+</section>
+
+</main>
+
+<footer><div class="stripe"></div><div class="wrap">Boston &amp; White Mountain Chapter HPDE First-timer’s Guide · Revision 2027.0<br>© 2008–2027 Boston Chapter BMW CCA</div></footer>
+</body>
+</html>
