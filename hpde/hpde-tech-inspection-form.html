@@ -181,12 +181,12 @@ sup{line-height:0}
 <section id="form">
 <form onsubmit="return false" autocomplete="off">
 <div class="fields">
-<label class="field">Participant <input type="text"></label>
-<label class="field"><span class="en">Year, make, model</span><span class="fr">Année, marque, modèle</span> <input type="text"></label>
-<label class="field"><span class="en">Event date</span><span class="fr">Date de l’événement</span> <input type="text"></label>
-<label class="field"><span class="en">VIN (last 6 digits)</span><span class="fr">NIV (6 derniers chiffres)</span> <input type="text" maxlength="6" autocapitalize="characters"></label>
-<label class="field"><span class="en">Track</span><span class="fr">Piste</span> <input type="text"></label>
-<label class="field"><span class="en">Plate &amp; state</span><span class="fr">Plaque et province ou État</span> <input type="text" autocapitalize="characters"></label>
+<label class="field">Participant <input type="text" data-fill="name"></label>
+<label class="field"><span class="en">Year, make, model</span><span class="fr">Année, marque, modèle</span> <input type="text" data-fill="car"></label>
+<label class="field"><span class="en">Event date</span><span class="fr">Date de l’événement</span> <input type="text" data-fill="event_date"></label>
+<label class="field"><span class="en">VIN (last 6 digits)</span><span class="fr">NIV (6 derniers chiffres)</span> <input type="text" data-fill="vin" maxlength="6" autocapitalize="characters"></label>
+<label class="field"><span class="en">Track</span><span class="fr">Piste</span> <input type="text" data-fill="track"></label>
+<label class="field"><span class="en">Plate &amp; state</span><span class="fr">Plaque et province ou État</span> <input type="text" data-fill="plate" autocapitalize="characters"></label>
 </div>
 
 <dl class="who">
@@ -230,7 +230,7 @@ sup{line-height:0}
 </div>
 <div class="fields signature">
 <div class="field"><span class="en">Participant signature</span><span class="fr">Signature du participant</span> <span class="sign"></span></div>
-<div class="field">Date <span class="sign"></span></div>
+<label class="field">Date <input type="text" data-fill="date"></label>
 </div>
 <div class="next">
 <button type="button" class="print" onclick="print()"><span class="en">Print to sign or give to mechanic</span><span class="fr">Imprimer pour signer ou remettre au mécanicien</span></button>
@@ -429,9 +429,30 @@ document.querySelectorAll('.lang a').forEach(function(a){
   a.addEventListener('click',function(e){
     if(e.ctrlKey||e.metaKey||e.shiftKey)return;
     e.preventDefault();setLang(a.lang);
-    try{history.replaceState(null,'','?lang='+a.lang+location.hash)}catch(x){}
+    try{history.replaceState(history.state,'','?lang='+a.lang+location.hash)}catch(x){}
   });
 });
+/* Pre-fill the form from the address, for example:
+   hpde-tech-inspection-form.html#name=Jane%20Doe&event_date=2027-05-14&track=Thompson&car=2018%20BMW%20M3&vin=A12345&plate=ABC123%20MA&date=2027-05-10
+   event_date is the date of the event; date is the one beside the participant’s signature.
+   Every value is optional and must be URL-encoded. The browser never sends the part after # to the web server.
+   The values are then removed from the address bar, but kept in the history entry so they survive a reload */
+function prefill(){
+  var hash=location.hash.slice(1),saved=history.state&&history.state.fill,values=new URLSearchParams(hash),found=false;
+  function fill(){
+    document.querySelectorAll('[data-fill]').forEach(function(input){
+      var key=input.dataset.fill,value=(values.get(key)||'').trim();
+      if(!value)return;
+      input.value=key==='vin'?value.slice(-6):value;
+      found=true;
+    });
+  }
+  fill();
+  if(found){try{history.replaceState({fill:hash},'',location.pathname+location.search)}catch(x){}}
+  else if(saved){values=new URLSearchParams(saved);fill()}
+}
+prefill();
+addEventListener('hashchange',prefill);
 </script>
 </body>
 </html>
