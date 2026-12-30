@@ -64,8 +64,12 @@ footer .wrap{padding-top:14px;padding-bottom:calc(14px + env(safe-area-inset-bot
 /* Form */
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;margin:0 0 20px}
 .field{display:flex;align-items:flex-end;gap:8px;white-space:nowrap}
-input[type=text]{flex:1;min-width:0;width:100%;height:32px;padding:2px 4px;border:0;border-bottom:1px solid #666;border-radius:0;background:var(--tint);color:var(--ink);font:inherit}
-input[type=text]:focus{outline:2px solid var(--m-blue-lt)}
+input[type=text],input[type=date]{flex:1;min-width:0;width:100%;height:32px;padding:2px 4px;border:0;border-bottom:1px solid #666;border-radius:0;background:var(--tint);color:var(--ink);font:inherit}
+input[type=text]:focus,input[type=date]:focus{outline:2px solid var(--m-blue-lt)}
+input[type=date]{-webkit-appearance:none;appearance:none}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+/* Safari shows today's date in gray in an empty date, which looks filled in: hide it until the field is selected */
+input[type=date]:invalid:not(:focus-within)::-webkit-datetime-edit{opacity:0}
 .sign{flex:1;height:32px;border-bottom:1px solid #666}
 .who{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 16px}
 .who dt{font-weight:bold}.who dd{margin:0}
@@ -74,7 +78,7 @@ input[type=text]:focus{outline:2px solid var(--m-blue-lt)}
 .num{position:relative;flex:none;display:inline-block;width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;font-size:14px;line-height:23px;text-align:center}
 .checks{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(8,auto);grid-auto-flow:column;gap:0 32px;margin:0 0 20px;padding:0;list-style:none}
 .checks li{display:flex;align-items:center;gap:4px;margin:0;font-size:15px}
-.checks input[type=text]{font-size:16px}
+.checks input[type=date]{font-size:16px}
 .checks label{position:relative;display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}
 .checks input[type=checkbox]{position:absolute;left:0;width:26px;height:26px;margin:0;opacity:0;cursor:pointer}
 .checks input:focus-visible+.num{outline:3px solid var(--m-blue-lt);outline-offset:2px}
@@ -85,7 +89,7 @@ input[type=text]:focus{outline:2px solid var(--m-blue-lt)}
 sup{line-height:0}
 .checks .more a:hover{color:var(--m-purple)}
 .checks .last{gap:3px;white-space:nowrap}
-.checks .last input[type=text]{padding:2px 0 2px 2px}
+.checks .last input[type=date]{padding:2px 0 2px 2px}
 .certify{padding-top:4px;border-top:1px solid var(--line)}
 .signature{grid-template-columns:3fr 2fr;margin-top:20px}
 .next{display:flex;align-items:center;gap:16px}
@@ -127,7 +131,7 @@ sup{line-height:0}
 @media (max-width:374px){.checks li{font-size:14px}}
 
 /* Prints 3 pages: form, instructions, harness tips and issues. Shops and sponsors are not printed */
-@page{size:letter;margin:.5in .6in;
+@page{size:letter;margin:.6in .75in;
   @top-left{content:""} @top-center{content:""} @top-right{content:""}
   @bottom-left{content:""} @bottom-center{content:""} @bottom-right{content:""}
 }
@@ -143,11 +147,14 @@ sup{line-height:0}
   #form{padding-top:10px}#form .signature{margin:10px 0 10px}#form .note{padding:6px 12px}
   #instructions,#harnesses{break-before:page}
   #issues{padding-top:18px}
-  input[type=text]{background:none;height:24px}.sign{height:24px}
+  input[type=text],input[type=date]{background:none;height:24px}.sign{height:24px}
+  /* Dates: hide the picker icon, and print an empty date as a blank line, not as the browser's hint */
+  input::-webkit-calendar-picker-indicator{display:none}
+  input[type=date]:invalid{color:transparent}input[type=date]:invalid::-webkit-datetime-edit{visibility:hidden}
   .num,.steps li::before{width:22px;height:22px;line-height:19px;font-size:12px}
   .who{margin-bottom:8px}.fields{margin-bottom:14px}
   .fields,.signature{grid-template-columns:1fr 1fr;gap:8px 32px}.signature{grid-template-columns:3fr 2fr}
-  .checks li,.checks input[type=text]{font-size:inherit}
+  .checks li,.checks input[type=date]{font-size:inherit}
   .checks{grid-template-columns:1fr 1fr;grid-template-rows:repeat(8,auto);grid-auto-flow:column;margin-bottom:14px}
   .checks label{min-height:26px}
   .steps li{margin-bottom:8px;padding-left:32px;min-height:22px}
@@ -159,9 +166,10 @@ sup{line-height:0}
   html[lang=fr] .checks label{min-height:25px}
   h2,h3{break-after:avoid}.steps li{break-inside:avoid}
 }
-/* iPhone and iPad also add their own margins and footer to the @page margins */
+/* iPhone and iPad also add their own margins and footer to the @page margins, and ignore the top margin, so add space there */
 @supports (-webkit-touch-callout:none){
-  @page{margin:.25in}
+  @page{margin:.25in .5in}
+  @media print{body>header,#instructions,#harnesses{padding-top:.2in}}
 }
 </style>
 </head>
@@ -183,7 +191,7 @@ sup{line-height:0}
 <div class="fields">
 <label class="field">Participant <input type="text" data-fill="name"></label>
 <label class="field"><span class="en">Year, make, model</span><span class="fr">Année, marque, modèle</span> <input type="text" data-fill="car"></label>
-<label class="field"><span class="en">Event date</span><span class="fr">Date de l’événement</span> <input type="text" data-fill="event_date"></label>
+<label class="field"><span class="en">Event date</span><span class="fr">Date de l’événement</span> <input type="date" required data-fill="event_date"></label>
 <label class="field"><span class="en">VIN (last 6 digits)</span><span class="fr">NIV (6 derniers chiffres)</span> <input type="text" data-fill="vin" maxlength="6" autocapitalize="characters"></label>
 <label class="field"><span class="en">Track</span><span class="fr">Piste</span> <input type="text" data-fill="track"></label>
 <label class="field"><span class="en">Plate &amp; state</span><span class="fr">Plaque et province ou État</span> <input type="text" data-fill="plate" autocapitalize="characters"></label>
@@ -195,7 +203,7 @@ sup{line-height:0}
 </dl>
 
 <ol class="checks">
-  <li class="last"><label><input type="checkbox" name="i1"><span class="num">1</span><span><span class="en">Brake fluid.</span><span class="fr">Liquide de frein.</span></span></label><label for="changed"><span class="en">Last changed on</span><span class="fr">Changé le</span></label><input type="text" id="changed" autocomplete="off"><span class="more"><a class="en" href="#i-1" aria-label="Instructions for item 1"><svg><use href="#info"/></svg></a><a class="fr" href="#fr-i-1" aria-label="Directives pour l’élément 1"><svg><use href="#info"/></svg></a></span></li>
+  <li class="last"><label><input type="checkbox" name="i1"><span class="num">1</span><span><span class="en">Brake fluid.</span><span class="fr">Liquide de frein.</span></span></label><label for="changed"><span class="en">Last changed on</span><span class="fr">Changé le</span></label><input type="date" required id="changed" autocomplete="off"><span class="more"><a class="en" href="#i-1" aria-label="Instructions for item 1"><svg><use href="#info"/></svg></a><a class="fr" href="#fr-i-1" aria-label="Directives pour l’élément 1"><svg><use href="#info"/></svg></a></span></li>
   <li><label><input type="checkbox" name="i2"><span class="num">2</span><span><span class="en">Brake pads, rotors, lines, master, lights</span><span class="fr">Plaquettes, disques, conduites, maître-cylindre, feux</span></span></label><span class="more"><a class="en" href="#i-2" aria-label="Instructions for item 2"><svg><use href="#info"/></svg></a><a class="fr" href="#fr-i-2" aria-label="Directives pour l’élément 2"><svg><use href="#info"/></svg></a></span></li>
   <li><label><input type="checkbox" name="i3"><span class="num">3</span><span><span class="en">Suspension, mounts, ball joints, bearings</span><span class="fr">Suspension, ancrages, rotules, roulements</span></span></label><span class="more"><a class="en" href="#i-3" aria-label="Instructions for item 3"><svg><use href="#info"/></svg></a><a class="fr" href="#fr-i-3" aria-label="Directives pour l’élément 3"><svg><use href="#info"/></svg></a></span></li>
   <li><label><input type="checkbox" name="i4"><span class="num">4</span><span><span class="en">Battery</span><span class="fr">Batterie</span></span></label><span class="more"><a class="en" href="#i-4" aria-label="Instructions for item 4"><svg><use href="#info"/></svg></a><a class="fr" href="#fr-i-4" aria-label="Directives pour l’élément 4"><svg><use href="#info"/></svg></a></span></li>
@@ -215,7 +223,7 @@ sup{line-height:0}
 
 <div class="fields">
 <label class="field"><span class="en">Inspected by</span><span class="fr">Inspecté par</span> <input type="text"></label>
-<label class="field"><span class="en">Inspection date</span><span class="fr">Date de l’inspection</span> <input type="text"></label>
+<label class="field"><span class="en">Inspection date</span><span class="fr">Date de l’inspection</span> <input type="date" required></label>
 </div>
 
 <div class="certify en">
@@ -230,7 +238,7 @@ sup{line-height:0}
 </div>
 <div class="fields signature">
 <div class="field"><span class="en">Participant signature</span><span class="fr">Signature du participant</span> <span class="sign"></span></div>
-<label class="field">Date <input type="text" data-fill="date"></label>
+<label class="field">Date <input type="date" required data-fill="date"></label>
 </div>
 <div class="next">
 <button type="button" class="print" onclick="print()"><span class="en">Print to sign or give to mechanic</span><span class="fr">Imprimer pour signer ou remettre au mécanicien</span></button>
@@ -421,8 +429,8 @@ sup{line-height:0}
 </section>
 </main>
 
-<footer class="en"><div class="stripe"></div><div class="wrap">Boston &amp; White Mountain Chapters Pre-Event Safety Inspection Form · Revision 2027.4</div></footer>
-<footer class="fr"><div class="stripe"></div><div class="wrap">Formulaire d’inspection de sécurité avant l’événement des chapitres Boston et White Mountain · Révision 2027.4</div></footer>
+<footer class="en"><div class="stripe"></div><div class="wrap">Boston &amp; White Mountain Chapters Pre-Event Safety Inspection Form · Revision 2027.5</div></footer>
+<footer class="fr"><div class="stripe"></div><div class="wrap">Formulaire d’inspection de sécurité avant l’événement des chapitres Boston et White Mountain · Révision 2027.5</div></footer>
 <script>
 /* Switch language in place, so anything typed in the form is kept */
 document.querySelectorAll('.lang a').forEach(function(a){
@@ -432,9 +440,15 @@ document.querySelectorAll('.lang a').forEach(function(a){
     try{history.replaceState(history.state,'','?lang='+a.lang+location.hash)}catch(x){}
   });
 });
+/* Ask for the date picker when a date is tapped: some in-app browsers on iOS don't open it by themselves */
+document.querySelectorAll('input[type=date]').forEach(function(input){
+  input.addEventListener('click',function(){
+    try{input.showPicker()}catch(x){}
+  });
+});
 /* Pre-fill the form from the address, for example:
    hpde-tech-inspection-form.html#name=Jane%20Doe&event_date=2027-05-14&track=Thompson&car=2018%20BMW%20M3&vin=A12345&plate=ABC123%20MA&date=2027-05-10
-   event_date is the date of the event; date is the one beside the participant’s signature.
+   event_date is the date of the event; date is the one beside the participant’s signature. Both must be YYYY-MM-DD.
    Every value is optional and must be URL-encoded. The browser never sends the part after # to the web server.
    The values are then removed from the address bar, but kept in the history entry so they survive a reload */
 function prefill(){
