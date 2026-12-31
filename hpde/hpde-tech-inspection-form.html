@@ -131,13 +131,13 @@ sup{line-height:0}
 @media (max-width:374px){.checks li{font-size:14px}}
 
 /* Prints 3 pages: form, instructions, harness tips and issues. Shops and sponsors are not printed */
-@page{size:letter;margin:.6in .75in;
+@page{size:letter;margin:.55in .7in;
   @top-left{content:""} @top-center{content:""} @top-right{content:""}
   @bottom-left{content:""} @bottom-center{content:""} @bottom-right{content:""}
 }
 @media print{
   .lang,.print,.more,footer,#centers,#sponsors{display:none}
-  body{font-size:12.5px;line-height:1.38;zoom:.84} /* zoom: leaves room, so wide margins still fit on 3 pages in every browser */
+  body{font-size:12.5px;line-height:1.38;zoom:.99} /* zoom: still 3 pages with .75in margins */
   p,ul,ol{margin-bottom:8px}.note{padding:8px 12px;margin-bottom:10px}figure{margin:0}
   .wrap{max-width:none;padding:0}
   a{color:inherit}
@@ -166,10 +166,11 @@ sup{line-height:0}
   html[lang=fr] .checks label{min-height:25px}
   h2,h3{break-after:avoid}.steps li{break-inside:avoid}
 }
-/* iPhone and iPad also add their own margins and footer to the @page margins, and ignore the top margin, so add space there */
+/* Safari prints everything about 7% larger than other browsers, so shrink it more */
+@supports (font:-apple-system-body){@media print{body{zoom:.91}}}
+/* iPhone and iPad also add their own margins and footer to the @page margins */
 @supports (-webkit-touch-callout:none){
-  @page{margin:.25in .5in}
-  @media print{body>header,#instructions,#harnesses{padding-top:.2in}}
+  @page{margin:.25in}
 }
 </style>
 </head>
